@@ -7,12 +7,15 @@
 <style>
 :root { color-scheme: light; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #18243a; background: #f1f4f8; }
 * { box-sizing: border-box; }
-body { margin: 0; padding-bottom: 85px; }
+body { margin: 0; padding-bottom: 85px; overflow-anchor: none; }
 .shell { margin-inline: 20px; }
-header { background: #fff; color: #18243a; border-bottom: 1px solid #dce3ed; }
+header { position: sticky; top: 0; z-index: 3; background: #fff; color: #18243a; border-bottom: 1px solid #dce3ed; }
 .bar { display: flex; align-items: center; gap: 11px; height: 87px; }
 .settings { position: relative; flex-shrink: 0; margin-left: auto; font-size: 13px; font-weight: 500; letter-spacing: normal; }
 .settings summary { cursor: pointer; list-style: none; padding: 8px 11px; border: 1px solid #586783; border-radius: 7px; }
+header.is-compact .bar { height: 43px; }
+header.is-compact h1 { font-size: clamp(14px, 2vw, 20px); }
+header.is-compact .settings summary { padding: 4px 8px; font-size: 11px; }
 .settings summary::-webkit-details-marker { display: none; }
 .settings summary:focus-visible { outline: 2px solid #a8bcff; outline-offset: 3px; }
 .settings fieldset { position: absolute; z-index: 2; inset: calc(100% + 8px) 0 auto auto; min-width: 112px; margin: 0; padding: 8px; border: 1px solid #dce3ed; border-radius: 9px; background: #fff; color: #18243a; box-shadow: 0 4px 16px #14213824; }
@@ -168,6 +171,16 @@ function updateHeightAwareLayout() {
 render();
 updateHeightAwareLayout();
 window.addEventListener('resize', updateHeightAwareLayout);
+
+const header = document.querySelector('header');
+
+function updateHeader() {
+  header.classList.toggle('is-compact', window.scrollY > 0);
+}
+
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('pageshow', updateHeader);
+updateHeader();
 </script>
 </body>
 </html>
